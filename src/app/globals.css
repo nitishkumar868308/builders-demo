@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-Builders-navy: #14263D;
+  --color-Builders-green: #234C3D;
+  --color-Builders-gold: #C6A36B;
+  --color-Builders-ivory: #F7F4EE;
+  --color-Builders-charcoal: #252C34;
+  --color-Builders-muted: #9BA7B3;
+  --color-Builders-border: #344252;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Global reset */
+
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--page-bg);
+  color: var(--page-text);
+  transition:
+    background-color 350ms ease,
+    color 350ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* DARK THEME */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #101B29;
+  --page-text: #F7F4EE;
+
+  --surface-bg: #14263D;
+  --surface-secondary: #1B3048;
+
+  --text-primary: #F7F4EE;
+  --text-secondary: #C2CBD3;
+  --text-muted: #9BA7B3;
+
+  --border-color: #344252;
+
+  --header-bg: rgba(16, 27, 41, 0.95);
+
+  --input-bg: #14263D;
+  --input-border: #344252;
+
+  --card-bg: #14263D;
+}
+
+/* LIGHT THEME */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --page-bg: #F7F4EE;
+  --page-text: #252C34;
+
+  --surface-bg: #FFFFFF;
+  --surface-secondary: #EEEAE2;
+
+  --text-primary: #252C34;
+  --text-secondary: #4E5965;
+  --text-muted: #65717E;
+
+  --border-color: #E6E1D8;
+
+  --header-bg: rgba(247, 244, 238, 0.96);
+
+  --input-bg: #FFFFFF;
+  --input-border: #D8D2C8;
+
+  --card-bg: #FFFFFF;
+}
+
+/* Selection */
+
+::selection {
+  background: #C6A36B;
+  color: #14263D;
+}
+
+/* Smooth theme transitions */
+
+html,
+body,
+header,
+main,
+footer,
+section,
+article,
+aside,
+nav,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+
+/* Form controls */
+
+input,
+textarea,
+select {
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--input-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
 }

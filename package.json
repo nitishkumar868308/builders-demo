@@ -1,5 +1,5 @@
 {
-  "name": "agulo-consulting-group",
+  "name": "Builders-consulting-group",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,9 +9,20 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "formik": "^2.4.9",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hot-toast": "^2.6.1",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
